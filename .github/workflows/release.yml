@@ -54,7 +54,7 @@ jobs:
           python -m pip install --force-reinstall dist/*.whl
           test "$(finmirror --version)" = "finmirror ${RELEASE_TAG#v}"
       - name: Store immutable distribution artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: python-package-distributions
           path: dist/
