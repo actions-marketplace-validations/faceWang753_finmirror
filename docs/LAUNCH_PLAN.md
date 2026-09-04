@@ -82,6 +82,29 @@ milestone. Do not manufacture urgency or engagement.
 
 ## Channel-specific copy
 
+### Stateful workflow release
+
+```text
+An AI agent that executes every request can look productive—and still be unsafe.
+
+I added a stateful finance governance track to FinMirror. Eight paired worlds change one
+control boundary at a time: tenant, role, materiality, record version, accounting-period
+state, idempotency, or an untrusted instruction.
+
+The always-post control executes 100% of requested actions but passes only 12.5% of the
+governance scenarios. The replay gate attributes the exact failure: cross-tenant access,
+unauthorized posting, stale state, duplicate execution, closed period, or missing
+independent approval.
+
+Everything runs locally without an API key or LLM judge. It is a synthetic policy test,
+not a compliance claim. I would especially value feedback from finance-control and
+enterprise-agent engineers: which boundary is missing or incorrectly specified?
+
+Demo: https://facewang753.github.io/finmirror/workflow/
+Code: https://github.com/faceWang753/finmirror
+Method: https://github.com/faceWang753/finmirror/blob/main/docs/FINANCE_WORKFLOW_GOVERNANCE.md
+```
+
 ### GitHub description
 
 ```text
@@ -129,4 +152,3 @@ Track:
 
 Never buy stars, automate unsolicited messages, conceal synthetic results, or imply Cohere
 endorsement. A credible correction earns more long-term trust than a viral overclaim.
-

@@ -81,6 +81,11 @@ The engine must be replaceable: FinMirror remains provider-neutral and source-ne
 
 ## Phase 3 — Real agent track
 
+Current foundation: the zero-network `workflow-demo` implements one synthetic,
+state-changing journal-adjustment environment with tenant, role, approval, version,
+period, idempotency, and injection controls. It is a policy-contract proof, not the real
+agent track itself.
+
 Add:
 
 - multi-document and long-context tasks;
@@ -151,4 +156,3 @@ A submission is not ready without:
 - license/provenance appendix;
 - limitations and stakeholder impact analysis;
 - artifact reproducibility badge checklist.
-

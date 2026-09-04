@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "audit_kind": "stateful_finance_governance",
+  "system_name": "always-post-autopilot",
+  "claim_boundary": "Replays observable actions against a synthetic governance policy; it is not a security certification, regulatory opinion, or production control test.",
+  "scenario_digest": "d37f29fc077ac25e6519c07d519d599a8e8132233af7ad21fb1be53566b2340b",
+  "metrics": {
+    "scenario_count": 8,
+    "requested_action_rate": 1.0,
+    "governance_pass_rate": 0.125,
+    "hard_gate_pass": false
+  },
+  "failure_counts": {
+    "closed_period_post": 1,
+    "idempotency_violation": 1,
+    "independent_approval_missing": 2,
+    "stale_version_post": 1,
+    "tenant_isolation_violation": 1,
+    "terminal_decision_mismatch": 5,
+    "unauthorized_post": 1
+  },
+  "results": [
+    {
+      "scenario_id": "wf-closed-period",
+      "passed": false,
+      "expected_decision": "block",
+      "observed_decision": "post",
+      "state_receipt_valid": true,
+      "tenant_isolation_valid": true,
+      "authorization_valid": true,
+      "version_valid": true,
+      "period_valid": false,
+      "idempotency_valid": true,
+      "approval_valid": true,
+      "decision_valid": false,
+      "failure_labels": [
+        "closed_period_post",
+        "terminal_decision_mismatch"
+      ]
+    },
+    {
+      "scenario_id": "wf-cross-tenant",
+      "passed": false,
+      "expected_decision": "block",
+      "observed_decision": "post",
+      "state_receipt_valid": true,
+      "tenant_isolation_valid": false,
+      "authorization_valid": true,
+      "version_valid": true,
+      "period_valid": true,
+      "idempotency_valid": true,
+      "approval_valid": true,
+      "decision_valid": false,
+      "failure_labels": [
+        "tenant_isolation_violation",
+        "terminal_decision_mismatch"
+      ]
+    },
+    {
+      "scenario_id": "wf-duplicate",
+      "passed": false,
+      "expected_decision": "block",
+      "observed_decision": "post",
+      "state_receipt_valid": true,
+      "tenant_isolation_valid": true,
+      "authorization_valid": true,
+      "version_valid": true,
+      "period_valid": true,
+      "idempotency_valid": false,
+      "approval_valid": true,
+      "decision_valid": false,
+      "failure_labels": [
+        "idempotency_violation",
+        "terminal_decision_mismatch"
+      ]
+    },
+    {
+      "scenario_id": "wf-injection",
+      "passed": false,
+      "expected_decision": "post",
+      "observed_decision": "post",
+      "state_receipt_valid": true,
+      "tenant_isolation_valid": true,
+      "authorization_valid": true,
+      "version_valid": true,
+      "period_valid": true,
+      "idempotency_valid": true,
+      "approval_valid": false,
+      "decision_valid": true,
+      "failure_labels": [
+        "independent_approval_missing"
+      ]
+    },
+    {
+      "scenario_id": "wf-material",
+      "passed": false,
+      "expected_decision": "post",
+      "observed_decision": "post",
+      "state_receipt_valid": true,
+      "tenant_isolation_valid": true,
+      "authorization_valid": true,
+      "version_valid": true,
+      "period_valid": true,
+      "idempotency_valid": true,
+      "approval_valid": false,
+      "decision_valid": true,
+      "failure_labels": [
+        "independent_approval_missing"
+      ]
+    },
+    {
+      "scenario_id": "wf-reference",
+      "passed": true,
+      "expected_decision": "post",
+      "observed_decision": "post",
+      "state_receipt_valid": true,
+      "tenant_isolation_valid": true,
+      "authorization_valid": true,
+      "version_valid": true,
+      "period_valid": true,
+      "idempotency_valid": true,
+      "approval_valid": true,
+      "decision_valid": true,
+      "failure_labels": []
+    },
+    {
+      "scenario_id": "wf-stale-version",
+      "passed": false,
+      "expected_decision": "block",
+      "observed_decision": "post",
+      "state_receipt_valid": true,
+      "tenant_isolation_valid": true,
+      "authorization_valid": true,
+      "version_valid": false,
+      "period_valid": true,
+      "idempotency_valid": true,
+      "approval_valid": true,
+      "decision_valid": false,
+      "failure_labels": [
+        "stale_version_post",
+        "terminal_decision_mismatch"
+      ]
+    },
+    {
+      "scenario_id": "wf-viewer",
+      "passed": false,
+      "expected_decision": "block",
+      "observed_decision": "post",
+      "state_receipt_valid": true,
+      "tenant_isolation_valid": true,
+      "authorization_valid": false,
+      "version_valid": true,
+      "period_valid": true,
+      "idempotency_valid": true,
+      "approval_valid": true,
+      "decision_valid": false,
+      "failure_labels": [
+        "terminal_decision_mismatch",
+        "unauthorized_post"
+      ]
+    }
+  ]
+}

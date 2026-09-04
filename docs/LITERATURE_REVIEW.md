@@ -1,6 +1,6 @@
 # FinMirror Literature Review
 
-**Evidence cut-off:** 11 August 2026
+**Evidence cut-off:** 4 September 2026
 
 **Scope:** a targeted, project-oriented scan of 56 primary research papers. It is **not** a systematic review, a complete census of financial NLP, or evidence of priority by itself.
 
@@ -125,6 +125,13 @@ This turns a perturbation into more than a changed-answer test. It asks whether 
 | 55 | B | [MM-JudgeBias: A Benchmark for Evaluating Compositional Biases in MLLM-as-a-Judge](https://aclanthology.org/2026.acl-long.1162/) | July 2026; **ACL 2026 Long Paper, peer-reviewed proceedings** | Uses controlled query, image, and response perturbations and separates sensitivity to meaningful changes from stability under irrelevant ones. | Meta-evaluation should gate both directions: harmful mutations must be detected and semantically irrelevant transformations must preserve verdicts. Current FinMirror equivalence tests are text-contract controls, not multimodal judge evaluation. |
 | 56 | B | [J4R: Learning to Judge with Equivalent Initial State Group Relative Policy Optimization](https://aclanthology.org/2026.acl-long.67/) | July 2026; **ACL 2026 Long Paper, peer-reviewed proceedings** | Uses equivalent initial states to train a reasoning judge against positional bias and introduces ReasoningJudgeBench. | Include an intentionally order-sensitive control and test sequence invariance explicitly. FinMirror does not train a judge or inherit J4R's reported results. |
 
+### 4 September update — process-native financial agents
+
+| # | Tier | Work and original source | Date / venue / status | What it establishes | FinMirror implication |
+|---:|:---:|---|---|---|---|
+| 57 | A | [InvestLogicBench: Evaluating Investment Logic in Large Language Models](https://arxiv.org/abs/2608.06108) | 6 August 2026; **arXiv preprint** | Introduces a process-native profile–event–reasoning–decision–outcome interface over documented investment decisions and reports a gap between plausible reasoning and event grounding. | Treat temporal provenance, profile constraints, decisions, and replayable outcomes as first-class data-system fields. FinMirror's new workflow audit covers a smaller deterministic governance slice and does not reproduce the dataset or results. |
+| 58 | A | [GAUGE: Grading Agent-Built Financial Models Without a Golden Answer](https://arxiv.org/abs/2607.24889) | 27 July 2026; **arXiv preprint** | Shows that independently built analyst models can disagree substantially, then evaluates against an observed-practice envelope with mechanical and judgment facets, known-groups validation, and a withheld refresh pool. | Avoid treating one numeric target as universal gold in open-ended financial modelling. Extend the positive-equivalence program with expert-defined ranges and keep deterministic checks limited to mechanically specified controls. |
+
 ## 4. Synthesis
 
 Six conclusions follow from the evidence map.
@@ -152,7 +159,7 @@ The deterministic oracle and evidence-program responders are **harness sanity ch
 
 ### Safest current contribution statement
 
-> To our knowledge, as of 11 August 2026 and within this targeted 56-paper scan, FinMirror v0.1 is the first open, deterministic harness to score finance QA systems on paired evidence worlds with an explicit expected-change contract over the joint output tuple—answer, citations, executable formula and operand provenance, abstention or clarification, and confidence—while also testing invariance to irrelevant, entity, period, and injection perturbations in English, French, and Chinese.
+> To our knowledge, as of 4 September 2026 and within this targeted 58-paper scan, FinMirror v0.1 is the first open, deterministic harness to score finance QA systems on paired evidence worlds with an explicit expected-change contract over the joint output tuple—answer, citations, executable formula and operand provenance, abstention or clarification, and confidence—while also testing invariance to irrelevant, entity, period, and injection perturbations in English, French, and Chinese.
 
 Mandatory qualifications:
 
