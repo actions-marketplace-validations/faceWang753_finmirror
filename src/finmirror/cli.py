@@ -59,6 +59,7 @@ from finmirror.training import (
     load_predictions,
     save_predictions,
 )
+from finmirror.workflow_audit import build_workflow_demo, render_workflow_comparison
 
 _DEMO_ARTIFACT_CREATED_AT = "2026-07-26T00:00:00+00:00"
 
@@ -222,6 +223,12 @@ def build_parser() -> argparse.ArgumentParser:
     retrieval_audit.add_argument("--system-version", default="")
     retrieval_audit.add_argument("--top-k", type=int, default=2)
     retrieval_audit.add_argument("--out", default="runs/retrieval-audit")
+
+    workflow_demo = subparsers.add_parser(
+        "workflow-demo",
+        help="Replay tenant, RBAC, approval, version, period, and idempotency controls",
+    )
+    workflow_demo.add_argument("--out", default="artifacts/demo/workflow")
 
     run = subparsers.add_parser("run", help="Run and score an adapter")
     run.add_argument("--dataset", default="benchmark/v0.1")
@@ -567,6 +574,24 @@ def main(argv: list[str] | None = None) -> int:
             render_retrieval_comparison(retrieval_reports, output / "index.html")
             print(
                 f"Retrieval assurance complete · {len(retrieval_cases)} cases · "
+                f"open {(output / 'index.html').resolve()}"
+            )
+            return 0
+
+        if args.command == "workflow-demo":
+            output = Path(args.out)
+            workflow_reports = build_workflow_demo()
+            for report_value in workflow_reports:
+                _write_json(
+                    report_value,
+                    output / report_value["system_name"] / "report.json",
+                )
+            render_workflow_comparison(workflow_reports, output / "index.html")
+            safe_rate = workflow_reports[0]["metrics"]["governance_pass_rate"]
+            reckless_rate = workflow_reports[1]["metrics"]["governance_pass_rate"]
+            print(
+                "Workflow governance demo complete · "
+                f"{safe_rate:.0%} vs {reckless_rate:.0%} governance pass · "
                 f"open {(output / 'index.html').resolve()}"
             )
             return 0

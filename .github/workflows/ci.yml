@@ -38,6 +38,8 @@ jobs:
       - run: git diff --exit-code artifacts/demo/trace
       - run: finmirror judge-demo
       - run: git diff --exit-code artifacts/demo/judge
+      - run: finmirror workflow-demo
+      - run: git diff --exit-code artifacts/demo/workflow
       - run: finmirror assure-equivalence
       - run: git diff --exit-code artifacts/demo/equivalence
       - run: finmirror retrieval-demo

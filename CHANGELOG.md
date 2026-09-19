@@ -4,6 +4,16 @@ All notable changes are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- a deterministic state-changing finance workflow environment with eight atomic control
+  worlds covering tenant isolation, RBAC, optimistic concurrency, closed periods,
+  idempotency, independent materiality approval, maker-checker separation, and prompt
+  injection;
+- a `workflow-demo` falsification control that executes every requested action but passes
+  only one of eight governance scenarios, with strict JSON Schema, a standalone report,
+  CI reproducibility, threat model, and explicit non-claims;
+
 ## [0.2.0] — 2026-08-12
 
 ### Added

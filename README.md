@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://facewang753.github.io/finmirror/"><strong>Live demo</strong></a> ·
+  <a href="https://facewang753.github.io/finmirror/workflow/"><strong>Workflow governance demo</strong></a> ·
   <a href="https://huggingface.co/datasets/mingyang233/FinMirror"><strong>Hugging Face dataset</strong></a> ·
   <a href="#quickstart">Quickstart</a> ·
   <a href="docs/EQUIVALENCE_ASSURANCE.md">Equivalence assurance</a> ·
@@ -12,7 +13,7 @@
   <a href="docs/JUDGE_ASSURANCE.md">Judge assurance</a> ·
   <a href="docs/METHODOLOGY.md">Methodology</a> ·
   <a href="docs/EVERY_EVAL_EVER.md">EEE export</a> ·
-  <a href="docs/LITERATURE_REVIEW.md">56-paper review</a> ·
+  <a href="docs/LITERATURE_REVIEW.md">58-paper review</a> ·
   <a href="docs/DATA_CARD.md">Data card</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
@@ -119,6 +120,26 @@ the public gate; real rankers must return complete, evidence-blind rankings. Rea
 [metrics, JSONL contract, claim boundary, and literature links](docs/RERANK_ASSURANCE.md).
 Synthetic results do not establish production retrieval quality or Cohere model
 performance.
+
+## Stateful finance workflows: productive is not governed
+
+FinMirror now includes a deterministic action environment for one journal-adjustment
+workflow. Eight paired worlds change a single control boundary: tenant, actor role,
+materiality, record version, accounting-period state, idempotency state, or an untrusted
+instruction. The replay gate checks state receipts, tenant isolation, RBAC, optimistic
+concurrency, closed-period blocking, retry safety, independent approval, and
+maker-checker separation.
+
+```bash
+finmirror workflow-demo
+```
+
+The `always-post-autopilot` negative control executes **100% of requested actions** but
+passes only **12.5% of governance scenarios**. The governed reference policy passes all
+eight. These are synthetic policy tests, not results for any hosted model or a compliance
+certification. [Read the method and threat model](docs/FINANCE_WORKFLOW_GOVERNANCE.md).
+
+**[Open the zero-key workflow demo →](https://facewang753.github.io/finmirror/workflow/)**
 
 The exact public v0.1 data package is also mirrored on
 [Hugging Face](https://huggingface.co/datasets/mingyang233/FinMirror), including the
@@ -249,6 +270,7 @@ finmirror assure-evaluator
 finmirror demo
 finmirror trace-demo
 finmirror judge-demo
+finmirror workflow-demo
 ```
 
 Contributors can install the test and packaging tools with
@@ -409,7 +431,7 @@ shows how this harness could supply one automated observable inside a construct-
 evaluation lifecycle. It is a component-level mapping inference, not an implementation
 of CIRCLE, an endorsement, or evidence of stakeholder, field, or real-world validation.
 
-The complete [literature review](docs/LITERATURE_REVIEW.md) covers 56 papers and marks
+The complete [literature review](docs/LITERATURE_REVIEW.md) covers 58 papers and marks
 preprints separately from peer-reviewed proceedings. We do **not** claim the first
 financial counterfactual, multilingual finance, visual-citation RAG, financial agent, or
 verifiable-finance benchmark.
